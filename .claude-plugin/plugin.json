@@ -1,0 +1,6 @@
+{
+  "name": "product-team",
+  "version": "0.1.0",
+  "description": "A small team of agents that takes a product idea or an existing project from request to tested pull request and test version, asking before anything public or permanent.",
+  "author": { "name": "Saransh Gupta" }
+}

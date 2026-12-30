@@ -1,0 +1,36 @@
+# Product team
+
+Four agents and one command that take a product job from request to tested pull request. They ask before anything public or permanent.
+
+## Start a job
+
+**Phone or browser, computer off:** Claude app > Code > pick the project's repo. A new idea needs its own GitHub repo first; an empty one is fine.
+**Laptop:** open the project folder in Claude Code.
+**Phone, using your computer's files and keys:** run `claude remote-control` in the project folder and leave the computer on. Then pick the computer in the Claude app.
+
+```
+/product-team:go new idea: a rent receipt app for tenants
+/product-team:go let members change their phone number
+/product-team:go continue
+/product-team:go release the open pull request
+```
+
+For one agent alone, ask by name: "use the checker on this branch". The others are `researcher`, `builder` and `writer`.
+
+## How far it goes by itself
+
+Put one line in the project's `CLAUDE.md`:
+
+```
+Team limit: pull request
+```
+
+- `ask`: asks before every push
+- `pull request`: pushes a branch and opens a pull request. Used when an existing project has no line
+- `test version`: also puts it on a separate test address. Used for new projects
+
+For one job, say it in the message: "...and stop before pushing". Merging, live deploys, live data, public posts, spending and new accounts always need your yes. These are instructions to Claude, not a technical lock.
+
+## Change the team
+
+Edit the files in `skills/` and `agents/`, raise `version` in `.claude-plugin/plugin.json`, and run `claude plugin validate .`. Then ask Claude Code to "save this plugin to my claude.ai account".
