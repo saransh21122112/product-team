@@ -2,11 +2,10 @@
 """Write the laptop's enabled plugins to sync/plugins.txt, for cloud sessions to install.
 
 Only plugin names and public GitHub sources are written. Never settings, keys or connections.
-Usage: share-plugins.py [--check]   (--check runs the self-test)
+Usage: share-plugins.py <plugins.txt> | --check   (--check runs the self-test)
 """
 import json, os, re, subprocess, sys, urllib.request
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plugins.txt")
 HOSTED = {"anthropic-plugin-directory"}  # comes with Claude, so it has no source to add
 
 
@@ -67,12 +66,14 @@ def check():
 if __name__ == "__main__":
     if "--check" in sys.argv:
         sys.exit(check())
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
     home = os.path.expanduser("~/.claude")
     enabled = json.load(open(f"{home}/settings.json")).get("enabledPlugins", {})
     markets = json.load(open(f"{home}/plugins/known_marketplaces.json"))
     out, skipped = lines(enabled, markets)
     if not out:
         sys.exit("No plugins found, so the list was left as it was.")
-    with open(OUT, "w") as f:
+    with open(sys.argv[1], "w") as f:
         f.write("\n".join(out) + "\n")
     print(f"{len(out)} plugins listed" + (f"; left out because the source is private, pinned or unknown: {', '.join(skipped)}" if skipped else ""))

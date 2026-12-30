@@ -33,7 +33,7 @@ For one job, say it in the message: "...and stop before pushing". Merging, live 
 
 ## Keep the phone in step with the laptop
 
-**Plugins.** `sync/laptop-update.sh` runs when Claude Code starts on the laptop. If plugins changed, it pushes their names to `sync/plugins.txt`. Each new cloud machine installs that list, through this setup script in the cloud environment's settings:
+**Plugins.** A copy of `sync/laptop-update.sh` and `sync/share-plugins.py` in `~/.claude/product-team-sync/` runs when Claude Code starts on the laptop. After changing either script, read the change and copy it there by hand: code from GitHub never runs on the laptop by itself. If plugins changed, it pushes their names to `sync/plugins.txt`. Each new cloud machine installs that list, through this setup script in the cloud environment's settings:
 
 ```
 git clone -q --depth 1 https://github.com/saransh21122112/product-team /tmp/product-team && /tmp/product-team/sync/cloud-setup.sh /tmp/product-team/sync/plugins.txt || true
