@@ -31,6 +31,24 @@ Team limit: pull request
 
 For one job, say it in the message: "...and stop before pushing". Merging, live deploys, live data, public posts, spending and new accounts always need your yes. These are instructions to Claude, not a technical lock.
 
+## Keep the phone in step with the laptop
+
+**Plugins.** `sync/laptop-update.sh` runs when Claude Code starts on the laptop. If plugins changed, it pushes their names to `sync/plugins.txt`. Each new cloud machine installs that list, through this setup script in the cloud environment's settings:
+
+```
+git clone -q --depth 1 https://github.com/saransh21122112/product-team /tmp/product-team && /tmp/product-team/sync/cloud-setup.sh /tmp/product-team/sync/plugins.txt || true
+```
+
+Claude keeps the prepared machine for about two days, so a new plugin can take that long to reach the phone.
+
+**Connections.** Add them at claude.ai/customize/connectors, not on the laptop. They then work on the phone and the laptop. A connection added only on the laptop can't be copied, because its sign-in stays there.
+
+**Projects.** Only projects on GitHub can be opened from the phone.
+
+## Learn from your projects
+
+`/product-team:learn` reads the lessons in your projects and opens a pull request here with proposed changes. Nothing changes until you merge it.
+
 ## Change the team
 
 Edit the files in `plugin/skills/` and `plugin/agents/`, raise `version` in `plugin/.claude-plugin/plugin.json`, and run `claude plugin validate plugin`. Then ask Claude Code to "save this plugin to my claude.ai account".
