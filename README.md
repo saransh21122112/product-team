@@ -33,4 +33,4 @@ For one job, say it in the message: "...and stop before pushing". Merging, live 
 
 ## Change the team
 
-Edit the files in `skills/` and `agents/`, raise `version` in `.claude-plugin/plugin.json`, and run `claude plugin validate .`. Then ask Claude Code to "save this plugin to my claude.ai account".
+Edit the files in `plugin/skills/` and `plugin/agents/`, raise `version` in `plugin/.claude-plugin/plugin.json`, and run `claude plugin validate plugin`. Then ask Claude Code to "save this plugin to my claude.ai account".

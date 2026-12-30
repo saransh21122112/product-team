@@ -3,6 +3,6 @@
   "description": "The product-team plugin",
   "owner": { "name": "Saransh Gupta" },
   "plugins": [
-    { "name": "product-team", "source": "./", "description": "Agents that take a product from request to tested pull request" }
+    { "name": "product-team", "source": "./plugin", "description": "Agents that take a product from request to tested pull request" }
   ]
 }
