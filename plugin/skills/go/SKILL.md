@@ -78,4 +78,7 @@ Updated: <date>
 ## Done, not released
 ## Next
 ## Waiting on you
+## Lessons
 ```
+
+Under Lessons, add one dated line when the user corrects you, a check fails for a reason worth remembering, or something took far longer than it should. Say what to do differently. The `learn` skill reads these to improve the team, and removes nothing, so drop lines that are already in `CLAUDE.md`.
