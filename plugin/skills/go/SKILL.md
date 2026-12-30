@@ -1,6 +1,6 @@
 ---
 name: go
-description: Take a product job from request to a tested pull request, and a test version online where the project allows it, using the researcher, builder, checker and writer agents. Use when the user gives a new product idea, asks for a feature, fix or improvement to be done end to end, says "continue" or "what's next" on a project with a STATUS.md, or asks to release something the team built.
+description: Take a product job from request to a tested pull request, and a test version online where the project allows it, using the researcher, builder, checker, writer and outreach agents. Use when the user gives a new product idea, asks for a feature, fix or improvement to be done end to end, says "continue" or "what's next" on a project with a STATUS.md, or asks to release something the team built.
 argument-hint: what you want done, or "new idea: ..."
 ---
 
@@ -32,7 +32,14 @@ With no line, use `pull request` for an existing project and `test version` for 
 
 Send one short message: what you'll do, "done when" as a checklist someone could test, the limit you're using, and what you're leaving out. Ask only what changes the work and can't be found in the project. Wait for a yes.
 
-For a new idea, first have the `researcher` check who has the problem, what they use now, and any law or cost that could stop it. Then propose the smallest version that proves the idea. Real money, identity documents and regulated services such as insurance, lending or health start as clearly labelled test mode.
+For a new idea, first have the `researcher` check who has the problem, what they use now, and any law or cost that could stop it. Settle these before anything is built, because finding out later means rebuilding:
+
+- **Licence:** does any part need one, and who would hold it?
+- **Partner:** which company must say yes before this can be real? Draft that contact now, not after the build.
+- **Real on day one:** which part is useful without the licence or partner? Build that first.
+- **Store:** if it's an app, which kind of store account, and what is the final app ID?
+
+Then propose the smallest version that proves the idea. Real money, identity documents and regulated services such as insurance, lending or health start as clearly labelled test mode.
 
 A small fix needs only the plan message, the builder and the checker. Don't use an agent that has nothing to do.
 
@@ -41,8 +48,9 @@ A small fix needs only the plan message, the builder and the checker. Don't use 
 1. Create a branch. Never work on the main branch, except that an empty repo needs a first commit there: ask for that push.
 2. Give the `builder` one piece at a time: the goal, its "done when" items, the relevant files and the project's rules. Agents can't see this chat, so include everything they need. Two builders may run together only if their files don't overlap.
 3. Use the `writer` for website words, pitches, post drafts and documents.
-4. Give the `checker` the "done when" list and the branch. It must be a fresh agent, not the builder, because a builder tends to trust its own work.
-5. Send real failures back to a builder. After three failed rounds, stop and tell the user what fails, what was tried and what you suggest.
+4. Use `outreach` to find partners, funders or first customers and draft the emails. It can't send. You send only after the user has seen the exact text, every recipient and any attachment, and said yes. Send the first one alone, open the sent copy to check its text, links and attachment, then send the rest. Check for bounces. Follow-ups need a new yes.
+5. Give the `checker` the "done when" list and the branch. It must be a fresh agent, not the builder, because a builder tends to trust its own work.
+6. Send real failures back to a builder. After three failed rounds, stop and tell the user what fails, what was tried and what you suggest.
 
 Send a one-line update when each stage ends. For a long build, wait for it and report the result; don't leave the user to ask.
 
@@ -64,6 +72,8 @@ Needs your yes: <each action waiting, or "nothing">
 Say "built", "in a pull request", "on the test address" or "live" exactly as it is. Never report a check you didn't see pass.
 
 ## Releasing
+
+For an app store, use the `launch` skill.
 
 When the user says to release, list the exact steps in order (usually merge, database change, server, website, app build) and ask once for that list. Stop at the first failure and say how to go back. After each deploy, check that the live address responds and the changed part works. Leave signing keys where they are: if a step needs a key that lives on the user's computer, tell them to start it there or through Remote Control.
 

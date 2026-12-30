@@ -13,7 +13,7 @@ The team lives in the `product-team` GitHub repo, under `plugin/`. You propose c
 ## 1. Collect evidence
 
 For each project you can reach, read what is new since the last merged learning pull request:
-- the `## Lessons` lines in `STATUS.md`
+- the `## Lessons` lines in `STATUS.md`, on the main branch and on the branches of open pull requests, because new lessons often wait there
 - pull requests: comments, checks that failed, work that was redone or abandoned
 - on the user's own computer only: that project's Claude memory files
 
