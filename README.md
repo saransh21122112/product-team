@@ -1,6 +1,6 @@
 # Product team
 
-Four agents and one command that take a product job from request to tested pull request. They ask before anything public or permanent.
+Five agents and a few commands that take a product job from request to tested pull request. They ask before anything public or permanent.
 
 ## Start a job
 
@@ -15,7 +15,9 @@ Four agents and one command that take a product job from request to tested pull 
 /product-team:go release the open pull request
 ```
 
-For one agent alone, ask by name: "use the checker on this branch". The others are `researcher`, `builder` and `writer`.
+For one agent alone, ask by name: "use the checker on this branch". The others are `researcher`, `builder`, `writer` and `outreach`, which finds partners and drafts emails but can't send them.
+
+To put an app on a store: `/product-team:launch`.
 
 ## How far it goes by itself
 
