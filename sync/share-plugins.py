@@ -16,6 +16,8 @@ def github(url):
 
 
 def repo_of(source):
+    if source.get("ref") or source.get("sha"):
+        return None  # the list can't hold a pinned version, and an unpinned copy would be less safe
     if source.get("source") == "github":
         return source.get("repo")
     if source.get("source") == "directory":
@@ -53,11 +55,12 @@ def lines(enabled, markets, public=is_public):
 def check():
     markets = {"a": {"source": {"source": "github", "repo": "x/a"}},
                "b": {"source": {"source": "git", "url": "https://github.com/x/b.git"}},
+               "pinned": {"source": {"source": "github", "repo": "x/a", "ref": "v1"}},
                "secret": {"source": {"source": "github", "repo": "x/secret"}}}
-    enabled = {"one@a": True, "two@b": True, "off@a": False, "hid@secret": True, "lost@gone": True,
+    enabled = {"one@a": True, "two@b": True, "off@a": False, "hid@secret": True, "lost@gone": True, "fixed@pinned": True,
                "dir@anthropic-plugin-directory": True}
     got = lines(enabled, markets, lambda r: r != "x/secret")
-    assert got == (["- dir@anthropic-plugin-directory", "x/a one@a", "x/b two@b"], ["hid@secret", "lost@gone"]), got
+    assert got == (["- dir@anthropic-plugin-directory", "x/a one@a", "x/b two@b"], ["fixed@pinned", "hid@secret", "lost@gone"]), got
     print("ok")
 
 
@@ -72,4 +75,4 @@ if __name__ == "__main__":
         sys.exit("No plugins found, so the list was left as it was.")
     with open(OUT, "w") as f:
         f.write("\n".join(out) + "\n")
-    print(f"{len(out)} plugins listed" + (f"; not public, left out: {', '.join(skipped)}" if skipped else ""))
+    print(f"{len(out)} plugins listed" + (f"; left out because the source is private, pinned or unknown: {', '.join(skipped)}" if skipped else ""))
