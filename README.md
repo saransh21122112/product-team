@@ -15,6 +15,8 @@ Five agents and a few commands that take a product job from request to tested pu
 /product-team:go release the open pull request
 ```
 
+For a big job while you're away: `/product-team:big-job`. It splits the work across cloud sessions and agents, keeps the plan, rules and progress in the project's repo, and lets a relay take over from a session that has stopped.
+
 For one agent alone, ask by name: "use the checker on this branch". The others are `researcher`, `builder`, `writer` and `outreach`, which finds partners and drafts emails but can't send them.
 
 To put an app on a store: `/product-team:launch`.
@@ -31,7 +33,7 @@ Team limit: pull request
 - `pull request`: pushes a branch and opens a pull request. Used when an existing project has no line
 - `test version`: also puts it on a separate test address. Used for new projects
 
-For one job, say it in the message: "...and stop before pushing". Merging, live deploys, live data, public posts, spending and new accounts always need your yes. These are instructions to Claude, not a technical lock.
+For one job, say it in the message: "...and stop before pushing". Merging, live deploys, live data, public posts, spending and new accounts need your yes, unless the project's own rules name one as approved. A connected service can be used, but that isn't a yes for any of these. These are instructions to Claude, not a technical lock.
 
 ## Keep the phone in step with the laptop
 

@@ -10,6 +10,8 @@ The job: $ARGUMENTS
 
 If that is empty, use the user's message. If they only want to know where things stand, answer from `STATUS.md` and stop.
 
+For an approved job with several separate parts, or when the user is away, use the `big-job` skill to split it across sessions and agents. Don't ask again first.
+
 You run the job from the main chat, because only you can ask the user questions. The user is probably on a phone: keep messages short, use plain words, and don't make them ask for progress.
 
 ## 1. Read before planning
@@ -24,13 +26,15 @@ Find the line `Team limit:` in `CLAUDE.md`. It says how far you may go without a
 | `pull request` | Also push that branch and open a pull request |
 | `test version` | Also put it on a free test address that is separate from the live one |
 
+The project's rules can also name more that is approved, such as merging into a shared test branch once the checks pass. Follow those as written, and no wider.
+
 With no line, use `pull request` for an existing project and `test version` for a new one. The user can change the limit for one job in their message. If the project's other rules are stricter, follow those.
 
-**Always ask first, whatever the limit:** merging, pushing to the main branch, live deploys, live database changes, anything public or sent to a person, spending money, and creating accounts or keys. Name the exact action and target when you ask. A yes covers that action only. If a platform permission check blocks something, say so and stop there; don't look for another way round.
+**Always ask first, whatever the limit, unless the project's rules name it as approved:** merging, pushing to the main branch, live deploys, live database changes, anything public or sent to a person, spending money, and creating accounts or keys. Name the exact action and target when you ask. A yes covers that action only. Use the services the user has already connected without asking for access again, but access isn't approval. If a platform permission check blocks something, say so and stop there; don't look for another way round.
 
 ## 2. Agree the plan
 
-Send one short message: what you'll do, "done when" as a checklist someone could test, the limit you're using, and what you're leaving out. Ask only what changes the work and can't be found in the project. Wait for a yes.
+Send one short message: what you'll do, "done when" as a checklist someone could test, the limit you're using, and what you're leaving out. Ask only what changes the work and can't be found in the project. Wait for a yes, unless the user already approved this job and its scope. Later, a question that blocks only part of the work doesn't stop the rest.
 
 For a new idea, first have the `researcher` check who has the problem, what they use now, and any law or cost that could stop it. Settle these before anything is built, because finding out later means rebuilding:
 
@@ -46,7 +50,7 @@ A small fix needs only the plan message, the builder and the checker. Don't use 
 ## 3. Build and check
 
 1. Create a branch. Never work on the main branch, except that an empty repo needs a first commit there: ask for that push.
-2. Give the `builder` one piece at a time: the goal, its "done when" items, the relevant files and the project's rules. Agents can't see this chat, so include everything they need. Two builders may run together only if their files don't overlap.
+2. Give the `builder` one piece at a time: the goal, its "done when" items, the relevant files and the project's rules. Agents can't see this chat, so include everything they need. Builders may run together if their files don't overlap: give each its own git worktree, and let only one at a time write database migrations.
 3. Use the `writer` for website words, pitches, post drafts and documents.
 4. Use `outreach` to find partners, funders or first customers and draft the emails. It can't send. You send only after the user has seen the exact text, every recipient and any attachment, and said yes. Send the first one alone, open the sent copy to check its text, links and attachment, then send the rest. Check for bounces. Follow-ups need a new yes.
 5. Give the `checker` the "done when" list and the branch. It must be a fresh agent, not the builder, because a builder tends to trust its own work.
