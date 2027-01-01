@@ -21,6 +21,8 @@ For one agent alone, ask by name: "use the checker on this branch". The others a
 
 To put an app on a store: `/product-team:launch`.
 
+To plan social posts, draft them and improve a company page: `/product-team:social`. It writes a four-month plan first and never posts without your yes.
+
 ## How far it goes by itself
 
 Put one line in the project's `CLAUDE.md`:
