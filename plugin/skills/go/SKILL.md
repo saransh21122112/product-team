@@ -51,7 +51,7 @@ A small fix needs only the plan message, the builder and the checker. Don't use 
 
 1. Create a branch. Never work on the main branch, except that an empty repo needs a first commit there: ask for that push.
 2. Give the `builder` one piece at a time: the goal, its "done when" items, the relevant files and the project's rules. Agents can't see this chat, so include everything they need. Builders may run together if their files don't overlap: give each its own git worktree, and let only one at a time write database migrations.
-3. Use the `writer` for website words, pitches, post drafts and documents.
+3. Use the `writer` for website words, pitches, post drafts and documents. For social posts or a company page, follow the `social` skill, which starts with a posting plan.
 4. Use `outreach` to find partners, funders or first customers and draft the emails. It can't send. You send only after the user has seen the exact text, every recipient and any attachment, and said yes. Send the first one alone, open the sent copy to check its text, links and attachment, then send the rest. Check for bounces. Follow-ups need a new yes.
 5. Give the `checker` the "done when" list and the branch. It must be a fresh agent, not the builder, because a builder tends to trust its own work.
 6. Send real failures back to a builder. After three failed rounds, stop and tell the user what fails, what was tried and what you suggest.
